@@ -1,0 +1,20 @@
+[
+    {
+        "date": "15 Mars 2024",
+        "titre": "Titre de l'actualité 1",
+        "contenu": "Contenu complet de l'actualité...",
+        "image": "https://exemple.com/images/actualite1.jpg"
+    },
+    {
+        "date": "10 Mars 2024",
+        "titre": "Titre de l'actualité 2",
+        "contenu": "Contenu complet de l'actualité...",
+        "image": "images/actualite2.jpg"
+    },
+    {
+        "date": "5 Mars 2024",
+        "titre": "Titre de l'actualité 3",
+        "contenu": "Contenu complet de l'actualité...",
+        "image": "/assets/news/news3.jpg"
+    }
+]

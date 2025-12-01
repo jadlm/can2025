@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN 2025 Hub - Coupe d'Afrique des Nations Maroc 2025</title>
+    <meta name="description" content="Site officiel de la CAN 2025 au Maroc. Calendrier, résultats, équipes, classements, pronostics et actualités">
+    <meta name="keywords" content="CAN 2025, Maroc, football africain, Coupe d'Afrique des Nations, calendrier matchs, classement">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>CAN 2025 Hub</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                    <li><a href="#calendrier" class="nav-link">Calendrier</a></li>
+                    <li><a href="#equipes" class="nav-link">Équipes</a></li>
+                    <li><a href="#classements" class="nav-link">Classements</a></li>
+                    <li><a href="#pronostics" class="nav-link">Pronostics</a></li>
+                    <li><a href="#actualites" class="nav-link">Actualités</a></li>
+                    <li><a href="#boutique" class="nav-link">Boutique</a></li>
+                    <li><a href="#guide" class="nav-link">Guide</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Zone publicitaire header -->
+    <div class="ad-zone header-ad">
+        <!-- Google AdSense Ad -->
+        <div class="ad-placeholder">Publicité Google AdSense</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>CAN 2025 Maroc</h1>
+            <p>La plus grande compétition de football africain</p>
+            <div class="countdown">
+                <h2>Compte à rebours</h2>
+                <div id="countdown-timer">
+                    <div class="countdown-item">
+                        <span id="days">00</span>
+                        <p>Jours</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <p>Heures</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <p>Minutes</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <p>Secondes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#calendrier" class="btn btn-primary">Voir les matchs</a>
+                <a href="#boutique" class="btn btn-secondary">Boutique officielle</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prochains matchs -->
+    <section class="prochains-matchs">
+        <div class="container">
+            <h2>Prochains matchs</h2>
+            <div class="matchs-carousel" id="matchs-carousel">
+                <!-- Les matchs seront chargés dynamiquement via JS -->
+            </div>
+        </div>
+    </section>
+    <!-- Section Actualités -->
+    <section id="actualites" class="actualites-section">
+        <div class="container">
+            <h2>Actualités CAN 2025</h2>
+            <div id="news"></div>
+            <div class="actualites-container" id="actualites-container">
+                <!-- Les actualités seront chargées dynamiquement via JS -->
+            </div>
+        </div>
+    </section>
+    <!-- Actualités récentes -->
+    <section class="actualites-recentes">
+        <div class="container">
+            <h2>Dernières actualités</h2>
+            <div class="news-grid" id="news-grid">
+                <!-- Les actualités seront chargées dynamiquement via JS -->
+            </div>
+            <div class="cta-news">
+                <a href="#actualites" class="btn btn-outline">Voir toutes les actualités</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone publicitaire entre sections -->
+    <div class="ad-zone section-ad">
+        <!-- Google AdSense Ad -->
+        <div class="ad-placeholder">Publicité Google AdSense</div>
+    </div>
+
+    <!-- Section Calendrier -->
+    <section id="calendrier" class="calendrier-section">
+        <div class="container">
+            <h2>Calendrier CAN 2025</h2>
+            <div class="filtres-groupes">
+                <button class="filtre-btn active" data-groupe="all">Tous les matchs</button>
+                <button class="filtre-btn" data-groupe="A">Groupe A</button>
+                <button class="filtre-btn" data-groupe="B">Groupe B</button>
+                <button class="filtre-btn" data-groupe="C">Groupe C</button>
+                <button class="filtre-btn" data-groupe="D">Groupe D</button>
+                <button class="filtre-btn" data-groupe="E">Groupe E</button>
+                <button class="filtre-btn" data-groupe="F">Groupe F</button>
+            </div>
+            <div class="calendrier-table">
+                <table id="calendrier-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Match</th>
+                            <th>Groupe</th>
+                            <th>Stade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendrier-body">
+                        <!-- Les matchs seront chargés dynamiquement via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Équipes -->
+    <section id="equipes" class="equipes-section">
+        <div class="container">
+            <h2>Équipes participantes</h2>
+            <div class="equipes-grid" id="equipes-grid">
+                <!-- Les équipes seront chargées dynamiquement via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Classements -->
+    <section id="classements" class="classements-section">
+        <div class="container">
+            <h2>Classement des groupes</h2>
+            <div class="groupes-container" id="groupes-container">
+                <!-- Les classements seront chargés dynamiquement via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Pronostics -->
+    <section id="pronostics" class="pronostics-section">
+        <div class="container">
+            <h2>Pronostics CAN 2025</h2>
+            <p>Votez pour l'équipe que vous pensez gagnante pour chaque match</p>
+            <div class="pronostics-container">
+                <div class="matchs-pronostics" id="matchs-pronostics">
+                    <!-- Les matchs pour pronostics seront chargés dynamiquement via JS -->
+                </div>
+                <div class="resultats-pronostics">
+                    <h3>Résultats des votes</h3>
+                    <div class="graphique-pronostics" id="graphique-pronostics">
+                        <!-- Le graphique sera généré dynamiquement via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Sidebar publicitaire -->
+    <aside class="sidebar-ad">
+        <div class="ad-zone">
+            <!-- Google AdSense Ad -->
+            <div class="ad-placeholder">Publicité Google AdSense</div>
+        </div>
+    </aside>
+
+    <!-- Section Boutique -->
+    <section id="boutique" class="boutique-section">
+        <div class="container">
+            <h2>Boutique officielle CAN 2025</h2>
+            <p>Découvrez les produits officiels de la CAN 2025</p>
+            <div class="produits-grid" id="produits-grid">
+                <!-- Les produits seront chargés dynamiquement via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Guide -->
+    <section id="guide" class="guide-section">
+        <div class="container">
+            <h2>Guide du fan CAN 2025</h2>
+            <div class="guide-content">
+                <div class="guide-item">
+                    <h3><i class="fas fa-map-marked-alt"></i> Stades de la CAN 2025</h3>
+                    <p>Découvrez les stades qui accueilleront les matchs de la CAN 2025 au Maroc.</p>
+                    <a href="#" class="btn-guide">En savoir plus</a>
+                </div>
+                <div class="guide-item">
+                    <h3><i class="fas fa-hotel"></i> Hôtels près des stades</h3>
+                    <p>Trouvez les meilleurs hôtels à proximité des stades pour votre séjour.</p>
+                    <a href="#" class="btn-guide">En savoir plus</a>
+                </div>
+                <div class="guide-item">
+                    <h3><i class="fas fa-subway"></i> Transport au Maroc</h3>
+                    <p>Informations sur les transports en commun et comment se déplacer entre les villes.</p>
+                    <a href="#" class="btn-guide">En savoir plus</a>
+                </div>
+                <div class="guide-item">
+                    <h3><i class="fas fa-user-friends"></i> Conseils aux visiteurs</h3>
+                    <p>Tout ce qu'il faut savoir pour profiter au maximum de votre séjour au Maroc.</p>
+                    <a href="#" class="btn-guide">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Sponsors -->
+    <section class="sponsors-section">
+        <div class="container">
+            <h2>Partenaires & Sponsors</h2>
+            <div class="sponsors-grid">
+                <div class="sponsor-logo">Votre logo ici</div>
+                <div class="sponsor-logo">Votre logo ici</div>
+                <div class="sponsor-logo">Votre logo ici</div>
+                <div class="sponsor-logo">Votre logo ici</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2>Recevez les résultats en direct</h2>
+            <p>Inscrivez-vous à notre newsletter pour ne rien manquer de la CAN 2025</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Votre adresse email" required>
+                <button type="submit">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Contactez-nous</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Votre message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CAN 2025 Hub</h3>
+                    <p>Le site officiel des fans de la Coupe d'Afrique des Nations 2025 au Maroc.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#calendrier">Calendrier</a></li>
+                        <li><a href="#equipes">Équipes</a></li>
+                        <li><a href="#classements">Classements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="#pronostics">Pronostics</a></li>
+                        <li><a href="#actualites">Actualités</a></li>
+                        <li><a href="#boutique">Boutique</a></li>
+                        <li><a href="#guide">Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CAN 2025 Hub. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Zone publicitaire footer -->
+    <div class="ad-zone footer-ad">
+        <!-- Google AdSense Ad -->
+        <div class="ad-placeholder">Publicité Google AdSense</div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

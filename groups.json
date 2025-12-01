@@ -1,0 +1,186 @@
+{
+    "A": [
+      {
+        "equipe": "Maroc",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Sénégal",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Cameroun",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Guinée",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      }
+    ],
+    "B": [
+      {
+        "equipe": "Égypte",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Côte d'Ivoire",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Algérie",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Zambie",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      }
+    ],
+    "C": [
+      {
+        "equipe": "Nigeria",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Ghana",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Tunisie",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Mali",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      }
+    ],
+    "D": [
+      {
+        "equipe": "RDC",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Afrique du Sud",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Burkina Faso",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      },
+      {
+        "equipe": "Cap-Vert",
+        "points": 0,
+        "joues": 0,
+        "victoires": 0,
+        "nuls": 0,
+        "defaites": 0,
+        "bp": 0,
+        "bc": 0,
+        "diff": 0
+      }
+    ]
+  }
