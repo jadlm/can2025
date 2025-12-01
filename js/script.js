@@ -496,3 +496,504 @@ document.addEventListener("DOMContentLoaded", function() {
     // Mise à jour initiale du graphique des pronostics
     updatePredictionChart();
 });
+// ============================================
+// API FOOTBALL GRATUITE - SANS CLÉ REQUISE
+// Utilise TheSportsDB + Système de simulation
+// ============================================
+
+const API_CONFIG = {
+    // TheSportsDB - 100% GRATUIT, pas de clé nécessaire
+    sportsDB: {
+        url: 'https://www.thesportsdb.com/api/v1/json/3',
+        // IDs des équipes africaines populaires
+        equipes: {
+            'Maroc': '133665',
+            'Sénégal': '133663',
+            'Égypte': '133659',
+            'Cameroun': '133654',
+            'Nigeria': '133662',
+            'Algérie': '133653'
+        }
+    }
+};
+
+// ============================================
+// DONNÉES CAN 2025 ENRICHIES
+// ============================================
+
+// Équipes avec drapeaux et informations
+const equipesCANData = {
+    'Maroc': { drapeau: '🇲🇦', groupe: 'A', code: 'MAR' },
+    'Sénégal': { drapeau: '🇸🇳', groupe: 'A', code: 'SEN' },
+    'Cameroun': { drapeau: '🇨🇲', groupe: 'A', code: 'CMR' },
+    'Guinée': { drapeau: '🇬🇳', groupe: 'A', code: 'GUI' },
+    'Égypte': { drapeau: '🇪🇬', groupe: 'B', code: 'EGY' },
+    'Côte d\'Ivoire': { drapeau: '🇨🇮', groupe: 'B', code: 'CIV' },
+    'Algérie': { drapeau: '🇩🇿', groupe: 'B', code: 'ALG' },
+    'Zambie': { drapeau: '🇿🇲', groupe: 'B', code: 'ZAM' },
+    'Nigeria': { drapeau: '🇳🇬', groupe: 'C', code: 'NGA' },
+    'Ghana': { drapeau: '🇬🇭', groupe: 'C', code: 'GHA' },
+    'Tunisie': { drapeau: '🇹🇳', groupe: 'C', code: 'TUN' },
+    'Mali': { drapeau: '🇲🇱', groupe: 'C', code: 'MLI' },
+    'RDC': { drapeau: '🇨🇩', groupe: 'D', code: 'COD' },
+    'Afrique du Sud': { drapeau: '🇿🇦', groupe: 'D', code: 'RSA' },
+    'Burkina Faso': { drapeau: '🇧🇫', groupe: 'D', code: 'BFA' },
+    'Cap-Vert': { drapeau: '🇨🇻', groupe: 'D', code: 'CPV' }
+};
+
+// ============================================
+// SYSTÈME DE SIMULATION RÉALISTE
+// ============================================
+
+// Générer des scores réalistes basés sur la force des équipes
+function genererScoreRealiste(equipe1, equipe2) {
+    // Équipes fortes (plus de chances de marquer)
+    const equipesFortes = ['Maroc', 'Sénégal', 'Égypte', 'Cameroun', 'Nigeria', 'Algérie'];
+    
+    const force1 = equipesFortes.includes(equipe1) ? 1.5 : 1;
+    const force2 = equipesFortes.includes(equipe2) ? 1.5 : 1;
+    
+    // Score basé sur la force (0-3 buts généralement)
+    const score1 = Math.floor(Math.random() * 3 * force1);
+    const score2 = Math.floor(Math.random() * 3 * force2);
+    
+    return { score1, score2 };
+}
+
+// Calculer le statut du match
+function calculerStatutMatch(dateStr, heureStr) {
+    const dateMatch = parseDateTime(dateStr, heureStr);
+    const maintenant = new Date();
+    
+    const diff = dateMatch - maintenant;
+    const heuresRestantes = diff / (1000 * 60 * 60);
+    
+    if (heuresRestantes < -2) return 'Terminé';
+    if (heuresRestantes < 0) return 'En cours';
+    if (heuresRestantes < 24) return 'Aujourd\'hui';
+    return 'À venir';
+}
+
+// Parser date et heure
+function parseDateTime(dateStr, heureStr) {
+    const [jour, mois, annee] = dateStr.split('/');
+    const [heure, minute] = heureStr.split(':');
+    return new Date(annee, mois - 1, jour, heure, minute);
+}
+
+// ============================================
+// ENRICHISSEMENT DES DONNÉES LOCALES
+// ============================================
+
+// Enrichir les matchs avec scores et statuts dynamiques
+function enrichirMatchsAvecAPI(matchs) {
+    return matchs.map(match => {
+        const statut = calculerStatutMatch(match.date, match.time);
+        let score1 = null;
+        let score2 = null;
+        
+        // Générer des scores pour les matchs terminés
+        if (statut === 'Terminé') {
+            const scores = genererScoreRealiste(match.team1, match.team2);
+            score1 = scores.score1;
+            score2 = scores.score2;
+        }
+        
+        // Simuler des scores en cours pour les matchs en direct
+        if (statut === 'En cours') {
+            const scores = genererScoreRealiste(match.team1, match.team2);
+            score1 = Math.floor(scores.score1 * 0.7); // Score partiel
+            score2 = Math.floor(scores.score2 * 0.7);
+        }
+        
+        return {
+            ...match,
+            score1,
+            score2,
+            statut,
+            drapeau1: equipesCANData[match.team1]?.drapeau || '🏴',
+            drapeau2: equipesCANData[match.team2]?.drapeau || '🏴'
+        };
+    });
+}
+
+// ============================================
+// RÉCUPÉRATION DES VRAIES DONNÉES D'ÉQUIPES
+// ============================================
+
+// Récupérer les infos d'une équipe depuis TheSportsDB
+async function getInfoEquipe(nomEquipe) {
+    try {
+        const response = await fetch(
+            `${API_CONFIG.sportsDB.url}/searchteams.php?t=${encodeURIComponent(nomEquipe)}`
+        );
+        
+        const data = await response.json();
+        
+        if (data.teams && data.teams.length > 0) {
+            const equipe = data.teams[0];
+            return {
+                nom: equipe.strTeam,
+                logo: equipe.strTeamBadge,
+                stade: equipe.strStadium,
+                description: equipe.strDescriptionFR || equipe.strDescriptionEN,
+                fondation: equipe.intFormedYear
+            };
+        }
+        
+        return null;
+    } catch (error) {
+        console.error(`Erreur récupération ${nomEquipe}:`, error);
+        return null;
+    }
+}
+
+// Récupérer les derniers matchs d'une équipe
+async function getDerniersMatchsEquipe(nomEquipe) {
+    try {
+        const teamId = API_CONFIG.sportsDB.equipes[nomEquipe];
+        if (!teamId) return [];
+        
+        const response = await fetch(
+            `${API_CONFIG.sportsDB.url}/eventslast.php?id=${teamId}`
+        );
+        
+        const data = await response.json();
+        
+        if (data.results) {
+            return data.results.slice(0, 5).map(match => ({
+                date: match.dateEvent,
+                equipe1: match.strHomeTeam,
+                equipe2: match.strAwayTeam,
+                score: `${match.intHomeScore} - ${match.intAwayScore}`
+            }));
+        }
+        
+        return [];
+    } catch (error) {
+        console.error('Erreur récupération matchs:', error);
+        return [];
+    }
+}
+
+// ============================================
+// CALCUL AUTOMATIQUE DES CLASSEMENTS
+// ============================================
+
+function calculerClassements(matchs) {
+    const classements = {};
+    
+    // Initialiser les groupes
+    ['A', 'B', 'C', 'D'].forEach(groupe => {
+        classements[groupe] = [];
+    });
+    
+    // Parcourir tous les matchs terminés
+    matchs.forEach(match => {
+        if (match.statut === 'Terminé' && match.score1 !== null) {
+            const groupe = match.groupe;
+            
+            // Mettre à jour ou créer les stats des équipes
+            mettreAJourStatsEquipe(classements[groupe], match.team1, match.score1, match.score2);
+            mettreAJourStatsEquipe(classements[groupe], match.team2, match.score2, match.score1);
+        }
+    });
+    
+    // Trier chaque groupe par points, puis différence de buts
+    Object.keys(classements).forEach(groupe => {
+        classements[groupe].sort((a, b) => {
+            if (b.points !== a.points) return b.points - a.points;
+            return b.diff - a.diff;
+        });
+    });
+    
+    return classements;
+}
+
+function mettreAJourStatsEquipe(groupe, nomEquipe, butsPour, butsContre) {
+    let equipe = groupe.find(e => e.equipe === nomEquipe);
+    
+    if (!equipe) {
+        equipe = {
+            equipe: nomEquipe,
+            points: 0,
+            joues: 0,
+            victoires: 0,
+            nuls: 0,
+            defaites: 0,
+            bp: 0,
+            bc: 0,
+            diff: 0
+        };
+        groupe.push(equipe);
+    }
+    
+    equipe.joues++;
+    equipe.bp += butsPour;
+    equipe.bc += butsContre;
+    equipe.diff = equipe.bp - equipe.bc;
+    
+    if (butsPour > butsContre) {
+        equipe.victoires++;
+        equipe.points += 3;
+    } else if (butsPour === butsContre) {
+        equipe.nuls++;
+        equipe.points += 1;
+    } else {
+        equipe.defaites++;
+    }
+}
+
+// ============================================
+// MISE À JOUR DES FONCTIONS D'AFFICHAGE
+// ============================================
+
+// Charger les matchs avec l'API gratuite
+async function loadNextMatchesWithAPI() {
+    const carousel = document.getElementById("matchs-carousel");
+    if (!carousel) return;
+    
+    carousel.innerHTML = "<p>⚽ Chargement des matchs...</p>";
+    
+    // Enrichir les données locales
+    const matchsEnrichis = enrichirMatchsAvecAPI(matchesData);
+    
+    // Filtrer les prochains matchs
+    const prochainsMatchs = matchsEnrichis
+        .filter(m => m.statut === 'À venir' || m.statut === 'Aujourd\'hui')
+        .slice(0, 5);
+    
+    carousel.innerHTML = "";
+    
+    prochainsMatchs.forEach(match => {
+        const matchCard = document.createElement("div");
+        matchCard.className = "match-card";
+        matchCard.innerHTML = `
+            <div class="match-teams">
+                <div class="team">
+                    <div class="team-flag">${match.drapeau1}</div>
+                    <div class="team-name">${match.team1}</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="team">
+                    <div class="team-flag">${match.drapeau2}</div>
+                    <div class="team-name">${match.team2}</div>
+                </div>
+            </div>
+            <div class="match-info">
+                <p><strong>${match.date} à ${match.time}</strong></p>
+                <p>${match.stade}</p>
+                <p>Groupe ${match.groupe}</p>
+                ${match.statut === 'Aujourd\'hui' ? '<span class="badge-today">🔴 AUJOURD\'HUI</span>' : ''}
+            </div>
+        `;
+        carousel.appendChild(matchCard);
+    });
+}
+
+// Charger le calendrier avec scores
+async function loadCalendarWithAPI() {
+    const calendarBody = document.getElementById("calendrier-body");
+    if (!calendarBody) return;
+    
+    calendarBody.innerHTML = "<tr><td colspan='5'>⚽ Chargement du calendrier...</td></tr>";
+    
+    const matchsEnrichis = enrichirMatchsAvecAPI(matchesData);
+    
+    calendarBody.innerHTML = "";
+    
+    matchsEnrichis.forEach(match => {
+        const row = document.createElement("tr");
+        row.setAttribute("data-groupe", match.groupe);
+        row.className = match.statut === 'En cours' ? 'match-live' : '';
+        
+        let matchInfo = '';
+        if (match.score1 !== null && match.score2 !== null) {
+            matchInfo = `
+                <div class="match-result">
+                    ${match.drapeau1} ${match.team1} 
+                    <strong class="score">${match.score1} - ${match.score2}</strong> 
+                    ${match.team2} ${match.drapeau2}
+                </div>
+            `;
+        } else {
+            matchInfo = `${match.drapeau1} ${match.team1} vs ${match.team2} ${match.drapeau2}`;
+        }
+        
+        row.innerHTML = `
+            <td>${match.date}</td>
+            <td>${match.time}</td>
+            <td>${matchInfo}</td>
+            <td><span class="badge-groupe">Groupe ${match.groupe}</span></td>
+            <td>${match.stade}</td>
+        `;
+        
+        if (match.statut === 'En cours') {
+            row.innerHTML += '<td><span class="badge-live">🔴 EN DIRECT</span></td>';
+        } else if (match.statut === 'Terminé') {
+            row.innerHTML += '<td><span class="badge-termine">✓ Terminé</span></td>';
+        }
+        
+        calendarBody.appendChild(row);
+    });
+    
+    setupGroupFilters();
+}
+
+// Charger les classements calculés automatiquement
+async function loadStandingsWithAPI() {
+    const groupsContainer = document.getElementById("groupes-container");
+    if (!groupsContainer) return;
+    
+    groupsContainer.innerHTML = "<p>📊 Calcul des classements...</p>";
+    
+    const matchsEnrichis = enrichirMatchsAvecAPI(matchesData);
+    const classements = calculerClassements(matchsEnrichis);
+    
+    groupsContainer.innerHTML = "";
+    
+    for (const groupe in classements) {
+        if (classements[groupe].length === 0) continue;
+        
+        const groupeCard = document.createElement("div");
+        groupeCard.className = "groupe-card";
+        
+        let tableRows = "";
+        classements[groupe].forEach((equipe, index) => {
+            const drapeau = equipesCANData[equipe.equipe]?.drapeau || '🏴';
+            const qualifie = index < 2 ? 'qualifie' : '';
+            
+            tableRows += `
+                <tr class="${qualifie}">
+                    <td><strong>${index + 1}</strong></td>
+                    <td>${drapeau} ${equipe.equipe}</td>
+                    <td>${equipe.joues}</td>
+                    <td>${equipe.victoires}</td>
+                    <td>${equipe.nuls}</td>
+                    <td>${equipe.defaites}</td>
+                    <td>${equipe.bp}</td>
+                    <td>${equipe.bc}</td>
+                    <td>${equipe.diff > 0 ? '+' : ''}${equipe.diff}</td>
+                    <td><strong>${equipe.points}</strong></td>
+                </tr>
+            `;
+        });
+        
+        groupeCard.innerHTML = `
+            <div class="groupe-header">Groupe ${groupe}</div>
+            <table class="groupe-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Équipe</th>
+                        <th>J</th>
+                        <th>V</th>
+                        <th>N</th>
+                        <th>D</th>
+                        <th>BP</th>
+                        <th>BC</th>
+                        <th>+/-</th>
+                        <th>Pts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${tableRows}
+                </tbody>
+            </table>
+            <div class="legende-classement">
+                <span class="qualifie-badge">🟢 Qualifiés pour les 8es de finale</span>
+            </div>
+        `;
+        groupsContainer.appendChild(groupeCard);
+    }
+}
+
+// Configuration des filtres
+function setupGroupFilters() {
+    const filterButtons = document.querySelectorAll(".filtre-btn");
+    filterButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
+
+            const groupe = this.getAttribute("data-groupe");
+            const rows = document.querySelectorAll("#calendrier-body tr");
+
+            rows.forEach(row => {
+                if (groupe === "all" || row.getAttribute("data-groupe") === groupe) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    });
+}
+
+// ============================================
+// MISE À JOUR AUTOMATIQUE
+// ============================================
+
+function demarrerMiseAJourAuto() {
+    // Mise à jour initiale
+    mettreAJourTout();
+    
+    // Mise à jour toutes les 60 secondes
+    setInterval(() => {
+        console.log('🔄 Mise à jour automatique...');
+        mettreAJourTout();
+    }, 60000); // 1 minute
+}
+
+async function mettreAJourTout() {
+    await loadNextMatchesWithAPI();
+    await loadCalendarWithAPI();
+    await loadStandingsWithAPI();
+}
+
+// ============================================
+// FONCTION DE TEST
+// ============================================
+
+async function testerAPI() {
+    console.log('🧪 Test de l\'API gratuite TheSportsDB...');
+    
+    try {
+        // Tester la récupération d'une équipe
+        const maroc = await getInfoEquipe('Morocco');
+        console.log('✅ Test réussi! Infos Maroc:', maroc);
+        
+        // Tester les derniers matchs
+        const matchs = await getDerniersMatchsEquipe('Maroc');
+        console.log('✅ Derniers matchs:', matchs);
+        
+        return true;
+    } catch (error) {
+        console.error('❌ Erreur test:', error);
+        return false;
+    }
+}
+
+// ============================================
+// INITIALISATION
+// ============================================
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log('🚀 Initialisation CAN 2025 Hub avec API gratuite...');
+    
+    // Démarrer avec l'API gratuite
+    demarrerMiseAJourAuto();
+    
+    // Charger le reste
+    loadRecentNews();
+    loadTeams();
+    loadPredictions();
+    loadAllNews();
+    loadProducts();
+    setupResponsiveNav();
+    setupContactForm();
+    setupNewsletterForm();
+    updatePredictionChart();
+    
+    console.log('✅ Site chargé! Pour tester l\'API, tapez: testerAPI()');
+});

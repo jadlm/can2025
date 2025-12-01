@@ -125,7 +125,7 @@ header .container {
 
 /* Hero Section */
 .hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/stade-rabat-1000x600.jpg') no-repeat center center/cover;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/images/stade-rabat-1000x600.jpg') no-repeat center center/cover;
     height: 80vh;
     display: flex;
     align-items: center;
